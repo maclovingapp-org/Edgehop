@@ -1,0 +1,702 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0602C1FCB5603B8293671053 /* EdgehopAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672A4D3300FBF6C624571D58 /* EdgehopAppTests.swift */; };
+		079D1AD7AAE3C29736BA9AF2 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02014225551AAA2153277C87 /* Controls.swift */; };
+		19D5C17D3824C653A5772931 /* DryRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8911B815092E5EA060EAB0 /* DryRun.swift */; };
+		20A04D0108889B929E4D3F90 /* MainEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6797CB0E1F1603B0F45D7D56 /* MainEngine.swift */; };
+		229C9D7EB6F14D055B176841 /* Glyphs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361BDB16AFBF73F1824976ED /* Glyphs.swift */; };
+		271687CC9DA1DE16F4436A13 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B64404A33B4285FCA6DC91 /* AppModel.swift */; };
+		290A1E764F3CE3F708791902 /* EdgehopCore in Frameworks */ = {isa = PBXBuildFile; productRef = AAEE3BDEE735E8452D62590D /* EdgehopCore */; };
+		2A4B49B69C35A86C8E78A37B /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0AB2EBB56134163D2E4D12 /* Storage.swift */; };
+		2CC631C13CA2CDC680DEB0D6 /* EdgehopCore in Frameworks */ = {isa = PBXBuildFile; productRef = B69A0AE4FDAC9CED0BC0DA48 /* EdgehopCore */; };
+		3C9A345F735B522048EF9C47 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0AB2EBB56134163D2E4D12 /* Storage.swift */; };
+		41BA00FCFC49540C2DBDEB97 /* EdgehopProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = 4D85A812CE2BB32A11550C2C /* EdgehopProtocol */; };
+		5123920ADFA9FB9ADCCFCBE4 /* EdgehopNet in Frameworks */ = {isa = PBXBuildFile; productRef = 7BF1A09A9A4C6F1E7CC6D680 /* EdgehopNet */; };
+		51BB97BB19EA0E7867BCA631 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80659040523726A9CC88E410 /* SettingsView.swift */; };
+		5286E8011C6B5A549E2BCE50 /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = 4BFEB5776CBB984C2375092F /* Fonts */; };
+		79072DEDF5B12AA440363F71 /* DeskCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F9EFB06805776BC07D0DFA /* DeskCanvas.swift */; };
+		80774E03439FEC81BBA00F28 /* EdgehopProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = 11DD02290A3B8118D7FF48E6 /* EdgehopProtocol */; };
+		82117BF6717529D01B6E4AA2 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8872E4AAA82AE0DDEB396A6 /* Settings.swift */; };
+		8B7FC6DF2E7180F870B98FB8 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28231605B9DD5134662E38C /* Input.swift */; };
+		91793C6A04D9F3B33E8DD91A /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CD5AEC3760F882F6DBAA6D /* Onboarding.swift */; };
+		999F51402EEBB7869DB9804F /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74958B82817DA5B687292BA2 /* DesignSystem.swift */; };
+		9BE77A3DCD22E790E243794B /* EdgehopNet in Frameworks */ = {isa = PBXBuildFile; productRef = 8BBDD6E19E7FE85EE7C5D5EA /* EdgehopNet */; };
+		9D3B31D8479DE5BFF7AA5813 /* SystemServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149FADED1231AF751DDBC352 /* SystemServices.swift */; };
+		A0DCC527B8346378CAA71266 /* DeskWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3EEC19B1776F09DA95ADC45 /* DeskWindow.swift */; };
+		A18730A1D7737C179FAB5C6E /* SystemServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149FADED1231AF751DDBC352 /* SystemServices.swift */; };
+		A1C1AA314F54492F51ED8C4F /* EdgehopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E221FF78104E658A082E93A /* EdgehopApp.swift */; };
+		B3FF8023530A5932293F37AD /* Snapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = C53731319B316B2926B9D3AD /* Snapshots.swift */; };
+		BA38C254F13C2B86436D341B /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FFAE34B557B8FC6E50F80314 /* Carbon.framework */; };
+		C52467B06D27D873B9F23DB4 /* SecondaryEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB804AA7AE110014AF87966 /* SecondaryEngine.swift */; };
+		C803DF761F40E24FF296FF3A /* MaclovingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9D484FA4668D957CDEB6E57A /* MaclovingKit */; };
+		C9462C082AFC119F2711A7E2 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 83B6030A66BD2C5049A90B8F /* AppIcon.icon */; };
+		CC2535E1AF7C49FD578A9B13 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0334B47C6A87144F7D66D3E /* Fixtures.swift */; };
+		D61216A51345432FFF630431 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8872E4AAA82AE0DDEB396A6 /* Settings.swift */; };
+		D745FC9B9E79626A81A01292 /* SetupGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D790BBB2ADBDB67D0A1AC4C /* SetupGuide.swift */; };
+		E3794FEE6ABC2A8EB0DA9E6A /* WindowRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49458A9FBB6D4BBCA750B564 /* WindowRouter.swift */; };
+		E4A916297310EF2FA05698B9 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28231605B9DD5134662E38C /* Input.swift */; };
+		E7A99CCE4AE217C617C3C6CE /* MaclovingOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = 130CB941FC130D4751B4C3F5 /* MaclovingOnboarding */; };
+		F2B9C68BAFE0D34401DFA4F4 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FFAE34B557B8FC6E50F80314 /* Carbon.framework */; };
+		F33DA7A1538A4C7BA4FB5147 /* MainEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6797CB0E1F1603B0F45D7D56 /* MainEngine.swift */; };
+		F3DDF5E2F300EF6267CC3648 /* SecondaryEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB804AA7AE110014AF87966 /* SecondaryEngine.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00CD5AEC3760F882F6DBAA6D /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
+		02014225551AAA2153277C87 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		149FADED1231AF751DDBC352 /* SystemServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemServices.swift; sourceTree = "<group>"; };
+		1A0AB2EBB56134163D2E4D12 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		361BDB16AFBF73F1824976ED /* Glyphs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glyphs.swift; sourceTree = "<group>"; };
+		49458A9FBB6D4BBCA750B564 /* WindowRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowRouter.swift; sourceTree = "<group>"; };
+		4BFEB5776CBB984C2375092F /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Fonts; path = App/Resources/Fonts; sourceTree = SOURCE_ROOT; };
+		4E221FF78104E658A082E93A /* EdgehopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgehopApp.swift; sourceTree = "<group>"; };
+		672A4D3300FBF6C624571D58 /* EdgehopAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgehopAppTests.swift; sourceTree = "<group>"; };
+		6797CB0E1F1603B0F45D7D56 /* MainEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainEngine.swift; sourceTree = "<group>"; };
+		74958B82817DA5B687292BA2 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		7C8911B815092E5EA060EAB0 /* DryRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DryRun.swift; sourceTree = "<group>"; };
+		7D790BBB2ADBDB67D0A1AC4C /* SetupGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupGuide.swift; sourceTree = "<group>"; };
+		80659040523726A9CC88E410 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		83B6030A66BD2C5049A90B8F /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		87F9EFB06805776BC07D0DFA /* DeskCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskCanvas.swift; sourceTree = "<group>"; };
+		A28231605B9DD5134662E38C /* Input.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input.swift; sourceTree = "<group>"; };
+		A2B64404A33B4285FCA6DC91 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A3313ADB921EE4AE075D1865 /* EdgehopAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EdgehopAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE84C41751A51658450ACC26 /* Edgehop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Edgehop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0334B47C6A87144F7D66D3E /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		C53731319B316B2926B9D3AD /* Snapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshots.swift; sourceTree = "<group>"; };
+		DA7BB4B622CAE6E71EC47AF9 /* Edgehop.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Edgehop.xcconfig; sourceTree = "<group>"; };
+		E3EEC19B1776F09DA95ADC45 /* DeskWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskWindow.swift; sourceTree = "<group>"; };
+		E8872E4AAA82AE0DDEB396A6 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		FCB804AA7AE110014AF87966 /* SecondaryEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryEngine.swift; sourceTree = "<group>"; };
+		FF976F9A69988F4014F684BA /* EdgehopKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = EdgehopKit; path = Packages/EdgehopKit; sourceTree = SOURCE_ROOT; };
+		FFAE34B557B8FC6E50F80314 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8499D4D5F5C3F15C34E2DE2A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41BA00FCFC49540C2DBDEB97 /* EdgehopProtocol in Frameworks */,
+				290A1E764F3CE3F708791902 /* EdgehopCore in Frameworks */,
+				5123920ADFA9FB9ADCCFCBE4 /* EdgehopNet in Frameworks */,
+				F2B9C68BAFE0D34401DFA4F4 /* Carbon.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD48BA14BD657C97BD788FA4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				80774E03439FEC81BBA00F28 /* EdgehopProtocol in Frameworks */,
+				2CC631C13CA2CDC680DEB0D6 /* EdgehopCore in Frameworks */,
+				9BE77A3DCD22E790E243794B /* EdgehopNet in Frameworks */,
+				C803DF761F40E24FF296FF3A /* MaclovingKit in Frameworks */,
+				E7A99CCE4AE217C617C3C6CE /* MaclovingOnboarding in Frameworks */,
+				BA38C254F13C2B86436D341B /* Carbon.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0896A9AF65F0E0B761F604F4 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				87F9EFB06805776BC07D0DFA /* DeskCanvas.swift */,
+				E3EEC19B1776F09DA95ADC45 /* DeskWindow.swift */,
+				00CD5AEC3760F882F6DBAA6D /* Onboarding.swift */,
+				80659040523726A9CC88E410 /* SettingsView.swift */,
+				7D790BBB2ADBDB67D0A1AC4C /* SetupGuide.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		2866CB278E9A187266BA1A9C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BE84C41751A51658450ACC26 /* Edgehop.app */,
+				A3313ADB921EE4AE075D1865 /* EdgehopAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2914E0268A7776B0A609B345 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				35B866C8BF662F118CD4C986 /* App */,
+				501AE9EE94135F9932B735B1 /* Design */,
+				A2480113CF179E1B051F3D47 /* Engine */,
+				314B3DFB8A3B730E72C24890 /* Model */,
+				747A1F84A8BD9B9DE5109167 /* Services */,
+				0896A9AF65F0E0B761F604F4 /* UI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		3081B4F7A5270B03A989B855 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				83B6030A66BD2C5049A90B8F /* AppIcon.icon */,
+				4BFEB5776CBB984C2375092F /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		314B3DFB8A3B730E72C24890 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				A2B64404A33B4285FCA6DC91 /* AppModel.swift */,
+				C0334B47C6A87144F7D66D3E /* Fixtures.swift */,
+				E8872E4AAA82AE0DDEB396A6 /* Settings.swift */,
+				1A0AB2EBB56134163D2E4D12 /* Storage.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		35B866C8BF662F118CD4C986 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7C8911B815092E5EA060EAB0 /* DryRun.swift */,
+				4E221FF78104E658A082E93A /* EdgehopApp.swift */,
+				C53731319B316B2926B9D3AD /* Snapshots.swift */,
+				49458A9FBB6D4BBCA750B564 /* WindowRouter.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		501AE9EE94135F9932B735B1 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				02014225551AAA2153277C87 /* Controls.swift */,
+				74958B82817DA5B687292BA2 /* DesignSystem.swift */,
+				361BDB16AFBF73F1824976ED /* Glyphs.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		73C140200499BDD8982DD825 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				FF976F9A69988F4014F684BA /* EdgehopKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		747A1F84A8BD9B9DE5109167 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A28231605B9DD5134662E38C /* Input.swift */,
+				149FADED1231AF751DDBC352 /* SystemServices.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7FD5CC7E782C038E6336CCC5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3081B4F7A5270B03A989B855 /* Resources */,
+				2914E0268A7776B0A609B345 /* Sources */,
+				EDBD8C771AF41C8BF0B177CB /* Tests */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A1E42DB71A0902F33CB7184B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FFAE34B557B8FC6E50F80314 /* Carbon.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A2480113CF179E1B051F3D47 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				6797CB0E1F1603B0F45D7D56 /* MainEngine.swift */,
+				FCB804AA7AE110014AF87966 /* SecondaryEngine.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		A8446759EF282CC8DAA92EEA /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				DA7BB4B622CAE6E71EC47AF9 /* Edgehop.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		EDBD8C771AF41C8BF0B177CB /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				672A4D3300FBF6C624571D58 /* EdgehopAppTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		FBD423911A534E35309EC67C = {
+			isa = PBXGroup;
+			children = (
+				7FD5CC7E782C038E6336CCC5 /* App */,
+				A8446759EF282CC8DAA92EEA /* Config */,
+				73C140200499BDD8982DD825 /* Packages */,
+				A1E42DB71A0902F33CB7184B /* Frameworks */,
+				2866CB278E9A187266BA1A9C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		45478C0933F22AEE3AA10ED2 /* Edgehop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10AE17573576AF787D0DFEB8 /* Build configuration list for PBXNativeTarget "Edgehop" */;
+			buildPhases = (
+				6ED92ED2A2B81A8CC36B77D0 /* Sources */,
+				08221AEEF62C09F4E0E5157C /* Resources */,
+				AD48BA14BD657C97BD788FA4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Edgehop;
+			packageProductDependencies = (
+				11DD02290A3B8118D7FF48E6 /* EdgehopProtocol */,
+				B69A0AE4FDAC9CED0BC0DA48 /* EdgehopCore */,
+				8BBDD6E19E7FE85EE7C5D5EA /* EdgehopNet */,
+				9D484FA4668D957CDEB6E57A /* MaclovingKit */,
+				130CB941FC130D4751B4C3F5 /* MaclovingOnboarding */,
+			);
+			productName = Edgehop;
+			productReference = BE84C41751A51658450ACC26 /* Edgehop.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7C8B51ABE1A322DAAE167F34 /* EdgehopAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DDDD8F28054A8134B9929671 /* Build configuration list for PBXNativeTarget "EdgehopAppTests" */;
+			buildPhases = (
+				A4B9C925CA2D596C1F7ED5C7 /* Sources */,
+				8499D4D5F5C3F15C34E2DE2A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EdgehopAppTests;
+			packageProductDependencies = (
+				4D85A812CE2BB32A11550C2C /* EdgehopProtocol */,
+				AAEE3BDEE735E8452D62590D /* EdgehopCore */,
+				7BF1A09A9A4C6F1E7CC6D680 /* EdgehopNet */,
+			);
+			productName = EdgehopAppTests;
+			productReference = A3313ADB921EE4AE075D1865 /* EdgehopAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7B4E2FAED4AE8C7DF5ECFB67 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					45478C0933F22AEE3AA10ED2 = {
+						ProvisioningStyle = Automatic;
+					};
+					7C8B51ABE1A322DAAE167F34 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BD47112529F0A0D883334F5D /* Build configuration list for PBXProject "Edgehop" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FBD423911A534E35309EC67C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7337B0F850E7E907A7672C21 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				70BCC7B39207E7FEC79F32AA /* XCLocalSwiftPackageReference "Packages/EdgehopKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2866CB278E9A187266BA1A9C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				45478C0933F22AEE3AA10ED2 /* Edgehop */,
+				7C8B51ABE1A322DAAE167F34 /* EdgehopAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		08221AEEF62C09F4E0E5157C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9462C082AFC119F2711A7E2 /* AppIcon.icon in Resources */,
+				5286E8011C6B5A549E2BCE50 /* Fonts in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6ED92ED2A2B81A8CC36B77D0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				271687CC9DA1DE16F4436A13 /* AppModel.swift in Sources */,
+				079D1AD7AAE3C29736BA9AF2 /* Controls.swift in Sources */,
+				999F51402EEBB7869DB9804F /* DesignSystem.swift in Sources */,
+				79072DEDF5B12AA440363F71 /* DeskCanvas.swift in Sources */,
+				A0DCC527B8346378CAA71266 /* DeskWindow.swift in Sources */,
+				19D5C17D3824C653A5772931 /* DryRun.swift in Sources */,
+				A1C1AA314F54492F51ED8C4F /* EdgehopApp.swift in Sources */,
+				CC2535E1AF7C49FD578A9B13 /* Fixtures.swift in Sources */,
+				229C9D7EB6F14D055B176841 /* Glyphs.swift in Sources */,
+				8B7FC6DF2E7180F870B98FB8 /* Input.swift in Sources */,
+				F33DA7A1538A4C7BA4FB5147 /* MainEngine.swift in Sources */,
+				91793C6A04D9F3B33E8DD91A /* Onboarding.swift in Sources */,
+				C52467B06D27D873B9F23DB4 /* SecondaryEngine.swift in Sources */,
+				D61216A51345432FFF630431 /* Settings.swift in Sources */,
+				51BB97BB19EA0E7867BCA631 /* SettingsView.swift in Sources */,
+				D745FC9B9E79626A81A01292 /* SetupGuide.swift in Sources */,
+				B3FF8023530A5932293F37AD /* Snapshots.swift in Sources */,
+				2A4B49B69C35A86C8E78A37B /* Storage.swift in Sources */,
+				A18730A1D7737C179FAB5C6E /* SystemServices.swift in Sources */,
+				E3794FEE6ABC2A8EB0DA9E6A /* WindowRouter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A4B9C925CA2D596C1F7ED5C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0602C1FCB5603B8293671053 /* EdgehopAppTests.swift in Sources */,
+				E4A916297310EF2FA05698B9 /* Input.swift in Sources */,
+				20A04D0108889B929E4D3F90 /* MainEngine.swift in Sources */,
+				F3DDF5E2F300EF6267CC3648 /* SecondaryEngine.swift in Sources */,
+				82117BF6717529D01B6E4AA2 /* Settings.swift in Sources */,
+				3C9A345F735B522048EF9C47 /* Storage.swift in Sources */,
+				9D3B31D8479DE5BFF7AA5813 /* SystemServices.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		167BE2D79701898C4BED829F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Edgehop.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.edgehop;
+				PRODUCT_NAME = Edgehop;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		98D3401B12D5B17398F0C07D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA7BB4B622CAE6E71EC47AF9 /* Edgehop.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		DDE984D00683EEEE653B0845 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.edgehop.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E5BE26D182142AF68B76AFB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Edgehop.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.edgehop;
+				PRODUCT_NAME = Edgehop;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		ED40CBDAB2D8C945CA3F15AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA7BB4B622CAE6E71EC47AF9 /* Edgehop.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		F253EECEA7A4B97F08029DF1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.edgehop.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10AE17573576AF787D0DFEB8 /* Build configuration list for PBXNativeTarget "Edgehop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				167BE2D79701898C4BED829F /* Debug */,
+				E5BE26D182142AF68B76AFB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BD47112529F0A0D883334F5D /* Build configuration list for PBXProject "Edgehop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ED40CBDAB2D8C945CA3F15AF /* Debug */,
+				98D3401B12D5B17398F0C07D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DDDD8F28054A8134B9929671 /* Build configuration list for PBXNativeTarget "EdgehopAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDE984D00683EEEE653B0845 /* Debug */,
+				F253EECEA7A4B97F08029DF1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		70BCC7B39207E7FEC79F32AA /* XCLocalSwiftPackageReference "Packages/EdgehopKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/EdgehopKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7337B0F850E7E907A7672C21 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		11DD02290A3B8118D7FF48E6 /* EdgehopProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EdgehopProtocol;
+		};
+		130CB941FC130D4751B4C3F5 /* MaclovingOnboarding */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7337B0F850E7E907A7672C21 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingOnboarding;
+		};
+		4D85A812CE2BB32A11550C2C /* EdgehopProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EdgehopProtocol;
+		};
+		7BF1A09A9A4C6F1E7CC6D680 /* EdgehopNet */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EdgehopNet;
+		};
+		8BBDD6E19E7FE85EE7C5D5EA /* EdgehopNet */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EdgehopNet;
+		};
+		9D484FA4668D957CDEB6E57A /* MaclovingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7337B0F850E7E907A7672C21 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingKit;
+		};
+		AAEE3BDEE735E8452D62590D /* EdgehopCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EdgehopCore;
+		};
+		B69A0AE4FDAC9CED0BC0DA48 /* EdgehopCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EdgehopCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7B4E2FAED4AE8C7DF5ECFB67 /* Project object */;
+}

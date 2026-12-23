@@ -1,0 +1,142 @@
+name: Edgehop
+options:
+  bundleIdPrefix: com.macloving
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+configFiles:
+  Debug: Config/Edgehop.xcconfig
+  Release: Config/Edgehop.xcconfig
+packages:
+  EdgehopKit:
+    path: Packages/EdgehopKit
+  # The shared Macloving kit: About window, onboarding template, updates.
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: NO
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    # Automatic signing with the paid team. Local builds are signed "Apple Development" so macOS keeps the
+    # Accessibility and Input Monitoring grants between builds; releases are exported with Developer ID by
+    # the shared Macloving release script.
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+targets:
+  Edgehop:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        excludes:
+          - "Info.plist"
+          - "Edgehop.entitlements"
+          - "Fonts"
+          - "Fonts/**"
+      # Kept as a folder: Info.plist's ATSApplicationFontsPath points at Contents/Resources/Fonts.
+      - path: App/Resources/Fonts
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: EdgehopKit
+        product: EdgehopProtocol
+      - package: EdgehopKit
+        product: EdgehopCore
+      - package: EdgehopKit
+        product: EdgehopNet
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+      - sdk: Carbon.framework
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Edgehop
+        CFBundleName: Edgehop
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "26.0"
+        # A menu bar app: no Dock icon. Its windows still bring up the full menu bar while they are in front.
+        LSUIElement: true
+        NSHumanReadableCopyright: "© 2026 Macloving, a Space Cherries LLC product. All rights reserved."
+        ATSApplicationFontsPath: Fonts
+        NSLocalNetworkUsageDescription: Edgehop connects to the other computers on your desk so one keyboard and mouse can control them all.
+        # Sparkle (through MaclovingKit). The key is set when releases are set up; never change it after.
+        SUPublicEDKey: $(EDGEHOP_SPARKLE_PUBLIC_KEY)
+        SUEnableInstallerLauncherService: false
+        SUEnableAutomaticChecks: true
+    entitlements:
+      path: App/Resources/Edgehop.entitlements
+      # Not sandboxed: event taps and posting input to other apps can't run in the App Sandbox.
+      properties: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.edgehop
+        PRODUCT_NAME: Edgehop
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_APP_SANDBOX: NO
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          SWIFT_COMPILATION_MODE: wholemodule
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+          DEPLOYMENT_POSTPROCESSING: YES
+
+  # Hostless: the engine, services and model sources are compiled into the test bundle, so the tests don't
+  # launch the app (no menu bar item, no windows) and run in a plain xctest process.
+  EdgehopAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: App/Tests
+      - path: App/Sources/Model/Settings.swift
+      - path: App/Sources/Model/Storage.swift
+      - path: App/Sources/Services
+      - path: App/Sources/Engine
+    dependencies:
+      - package: EdgehopKit
+        product: EdgehopProtocol
+      - package: EdgehopKit
+        product: EdgehopCore
+      - package: EdgehopKit
+        product: EdgehopNet
+      - sdk: Carbon.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.edgehop.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Edgehop:
+    build:
+      targets:
+        Edgehop: all
+        EdgehopAppTests: [test]
+      # Apple silicon only: Sparkle ships Universal, so thin embedded frameworks after signing.
+      postActions:
+        - name: Thin embedded frameworks to arm64
+          script: '"$SRCROOT/script/thin-frameworks.sh"'
+          settingsTarget: Edgehop
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - EdgehopAppTests
+    archive:
+      config: Release
