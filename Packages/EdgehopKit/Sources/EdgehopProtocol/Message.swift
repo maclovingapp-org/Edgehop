@@ -29,6 +29,8 @@ public struct Hello: Sendable, Equatable {
     public var version: ProtocolVersion
     /// Only in the client's answer.
     public var name: String?
+    /// Longer than any real screen name. The name is shown, saved and compared before the computer is approved.
+    public static let maximumNameLength = 255
 
     public init(dialect: ProtocolDialect, version: ProtocolVersion, name: String? = nil) {
         self.dialect = dialect
@@ -53,7 +55,13 @@ public struct Hello: Sendable, Equatable {
             let major = try r.u16()
             let minor = try r.u16()
             var name: String?
-            if r.remaining >= 4 { name = try r.string() }
+            if r.remaining >= 4 {
+                let text = try r.string()
+                guard text.utf8.count <= maximumNameLength,
+                      !text.unicodeScalars.contains(where: { $0.properties.generalCategory == .control || $0.properties.generalCategory == .format })
+                else { throw WireError.badHello }
+                name = text
+            }
             return Hello(dialect: dialect, version: ProtocolVersion(major, minor), name: name)
         }
         throw WireError.badHello

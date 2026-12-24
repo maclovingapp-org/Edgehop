@@ -103,6 +103,14 @@ struct RuleTests {
         #expect(MacModifiers(cgFlags: CGEventFlags(rawValue: 0x80140)) == .rightOption)
     }
 
+    @Test func absurdMouseButtonsAreNotButtons() {
+        // Button 0 used to underflow and crash; nothing is posted here.
+        #expect(!Injector.isButton(0) && !Injector.isButton(33) && !Injector.isButton(255))
+        #expect((1...32).allSatisfy { Injector.isButton($0) })
+        #expect((UInt8.min...UInt8.max).map(Injector.cgButton).min() == -1)
+        #expect(Injector.cgButton(1) == 0 && Injector.cgButton(3) == 1 && Injector.cgButton(2) == 2 && Injector.cgButton(4) == 3)
+    }
+
     @Test func parkingStaysClearOfTheEdge() {
         #expect(MainEngine.parkPoint(CGPoint(x: 1511, y: 400), side: .right) == CGPoint(x: 1471, y: 400))
         #expect(MainEngine.parkPoint(CGPoint(x: 700, y: 981), side: .bottom) == CGPoint(x: 700, y: 941))

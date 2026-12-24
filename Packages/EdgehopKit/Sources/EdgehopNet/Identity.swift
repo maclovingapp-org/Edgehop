@@ -53,12 +53,14 @@ public enum IdentityError: Error, CustomStringConvertible {
     case keyGeneration(String)
     case signing(String)
     case badMaterial
+    case unavailable(String)
 
     public var description: String {
         switch self {
         case .keyGeneration(let s): "Couldn't make an encryption key: \(s)"
         case .signing(let s): "Couldn't sign the certificate: \(s)"
         case .badMaterial: "The saved certificate is damaged."
+        case .unavailable(let s): "This Mac's certificate couldn't be read from the Keychain (\(s)). It hasn't been changed; try again."
         }
     }
 }

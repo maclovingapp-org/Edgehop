@@ -70,11 +70,12 @@ struct LoopbackTests {
         let serverID = try TLSIdentity.generate(commonName: "server")
         let clientID = try TLSIdentity.generate(commonName: "client")
         let queue = DispatchQueue(label: "loopback")
-        let port = UInt16.random(in: 40000...50000)
-        let listener = try ConnectionListener(port: port, security: .tls(identity: serverID, verify: serverTrusts), queue: queue)
+        let listener = try ConnectionListener(port: 0, security: .tls(identity: serverID, verify: serverTrusts), loopbackOnly: true, queue: queue)
+        let bound = Box<UInt16>(0)
         let log = Box<[String]>([])
         let held = Box<[FramedConnection]>([])
         listener.start { e in
+            if case .ready(let port) = e { bound.m.withLock { $0 = port } }
             if case .connection(let c) = e {
                 held.m.withLock { $0.append(c) }
                 c.start { ev in
@@ -86,7 +87,9 @@ struct LoopbackTests {
                 }
             }
         }
-        try await Task.sleep(for: .milliseconds(200))
+        for _ in 0..<100 where bound.m.withLock({ $0 }) == 0 { try await Task.sleep(for: .milliseconds(20)) }
+        let port = bound.m.withLock { $0 }
+        try #require(port != 0)
         let client = FramedConnection(host: "127.0.0.1", port: port, security: .tls(identity: clientID, verify: clientTrusts), queue: queue)
         client.start { ev in
             switch ev {

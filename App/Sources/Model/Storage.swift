@@ -73,7 +73,7 @@ enum IdentityStore {
     static let service = "com.macloving.edgehop.tls-identity"
 
     static func loadOrCreate(account: String = "this-mac") throws -> TLSIdentity {
-        if let material = read(account: account), let id = try? TLSIdentity(material: material) { return id }
+        if let material = try read(account: account), let id = try? TLSIdentity(material: material) { return id }
         let id = try TLSIdentity.generate(commonName: "Edgehop")
         write(id.material, account: account)
         return id
@@ -99,12 +99,18 @@ enum IdentityStore {
         [kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecAttrAccount: account]
     }
 
-    static func read(account: String) -> IdentityMaterial? {
+    /// The saved identity, or nil when there is none (or it's damaged). Any other Keychain trouble is an error: a
+    /// new identity made because of it would replace the one every other computer has approved.
+    static func read(account: String) throws -> IdentityMaterial? {
         var q = query(account)
         q[kSecReturnData] = true
         q[kSecMatchLimit] = kSecMatchLimitOne
         var out: CFTypeRef?
-        guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let data = out as? Data else { return nil }
+        let status = SecItemCopyMatching(q as CFDictionary, &out)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let data = out as? Data else {
+            throw IdentityError.unavailable(SecCopyErrorMessageString(status, nil) as String? ?? "error \(status)")
+        }
         return try? JSONDecoder().decode(IdentityMaterial.self, from: data)
     }
 

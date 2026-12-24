@@ -17,5 +17,8 @@ public struct ReconnectPolicy: Sendable, Equatable {
     }
 
     public mutating func succeeded() { attempts = 0 }
+    /// The other computer answered but won't have this Mac (wrong name, wrong version): trying again quickly
+    /// can't help, so go straight to the slowest pace.
+    public mutating func refused() { attempts = max(attempts, 5) }
     public var attemptCount: Int { attempts }
 }

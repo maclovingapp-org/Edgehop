@@ -86,8 +86,10 @@ final class EventTap: @unchecked Sendable {
         }
         self.tap = tap
         let ready = DispatchSemaphore(value: 0)
-        let thread = Thread { [weak self] in
-            guard let self, let tap = self.tap else { return }
+        // The thread keeps this object alive until its run loop ends, so an event being handled while `stop()` is
+        // called never reaches a freed object.
+        let thread = Thread { [self] in
+            guard let tap = self.tap else { ready.signal(); return }
             let source = CFMachPortCreateRunLoopSource(nil, tap, 0)
             self.runLoop = CFRunLoopGetCurrent()
             CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .commonModes)
@@ -242,11 +244,15 @@ final class Injector: InputPoster, @unchecked Sendable {
         case 1: 0
         case 3: 1
         case 2: 2
-        default: Int64(b - 1)
+        default: Int64(b) - 1
         }
     }
 
+    /// macOS knows 32 mouse buttons; the protocol counts them from 1. Anything else isn't a button.
+    static func isButton(_ b: UInt8) -> Bool { (1...32).contains(b) }
+
     func button(_ b: UInt8, down: Bool) {
+        guard Self.isButton(b) else { return }
         let now = ProcessInfo.processInfo.systemUptime
         let (location, clicks): (CGPoint, Int64) = state.withLock { s in
             if down {

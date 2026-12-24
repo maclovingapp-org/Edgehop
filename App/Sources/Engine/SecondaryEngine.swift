@@ -63,10 +63,14 @@ final class SecondaryEngine: @unchecked Sendable {
             s.retryGeneration += 1
             return s.connection
         }
-        releaseEverything()
-        c?.send(.close)
-        c?.close()
         ticker?.cancel()
+        // On the queue that posts input: a key press being handled right now is finished first and then released,
+        // and nothing is posted after this.
+        queue.sync {
+            releaseEverything()
+            c?.send(.close)
+            c?.close()
+        }
     }
 
     /// Try again now (after waking, a network change, or approving the server's certificate).
@@ -100,8 +104,9 @@ final class SecondaryEngine: @unchecked Sendable {
     private func connectionEvent(_ c: FramedConnection, _ e: FramedConnection.Event) {
         switch e {
         case .ready:
-            state.withLock { $0.reconnect.succeeded() }
+            break   // the other computer still has to accept this Mac
         case .frame(let f):
+            guard !state.withLock({ $0.stopped }) else { return }
             let actions = state.withLock { s -> [ClientAction] in
                 let screen = s.screen
                 return s.session.receive(f, now: .now) {
@@ -123,8 +128,11 @@ final class SecondaryEngine: @unchecked Sendable {
             case .send(let m): c.send(m)
             case .sendRaw(let b): c.sendRaw(b)
             case .ready(let hello):
+                state.withLock { $0.reconnect.succeeded() }
                 emit(.serverConnected(address: config.host, dialect: hello.dialect.rawValue))
             case let .enter(x, y, _):
+                // Nothing carries over from an earlier visit that wasn't ended properly.
+                releaseEverything()
                 injector.enter(at: CGPoint(x: Int(x), y: Int(y)))
                 emit(.controlled(true))
             case .leave:
@@ -150,8 +158,9 @@ final class SecondaryEngine: @unchecked Sendable {
             case .screensaver:
                 break
             case .end(let reason):
+                // Before closing, which picks the time of the next try.
+                if !reason.isRetryable { state.withLock { $0.reconnect.refused() } }
                 c.close()
-                if !reason.isRetryable { state.withLock { $0.reconnect = ReconnectPolicy() } }
             }
         }
     }

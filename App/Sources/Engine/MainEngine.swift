@@ -82,6 +82,7 @@ final class MainEngine: @unchecked Sendable {
         var lastSecureNotice: TimeInterval = -100
         var secureInput = false
         var stopped = false
+        var localHolds = LocalHolds()
     }
 
     private let state: Mutex<State>
@@ -135,8 +136,9 @@ final class MainEngine: @unchecked Sendable {
     }
 
     func stop() {
-        goHome(reason: nil)
+        // First, so the pointer can't leave again behind this function's back.
         let links = state.withLock { s -> [Link] in s.stopped = true; return Array(s.links.values) }
+        goHome(reason: nil)
         for l in links {
             var session = l.session
             for case .send(let m) in session.stop() { l.connection.send(m) }
@@ -191,10 +193,14 @@ final class MainEngine: @unchecked Sendable {
         }
     }
 
+    private static let maximumUnidentified = 32
+
     private func accept(_ c: FramedConnection) {
         let id = ObjectIdentifier(c)
         let accepted = state.withLock { s -> Bool in
-            guard !s.stopped else { return false }
+            // Anyone on the network can open a connection. Those that haven't said who they are are limited, so
+            // they can't use up this Mac's memory; computers already known aren't affected.
+            guard !s.stopped, s.links.values.count(where: { $0.name == nil }) < Self.maximumUnidentified else { return false }
             s.links[id] = Link(connection: c, session: ServerSession(dialect: .barrier, now: .now))
             return true
         }
@@ -241,6 +247,11 @@ final class MainEngine: @unchecked Sendable {
 
     private func identify(name: String, _ id: ObjectIdentifier, _ c: FramedConnection) {
         let fingerprint = c.peerFingerprint
+        if fingerprint == nil, case .tls = config.security {
+            // An encrypted connection always has a certificate; without one there's nothing to approve.
+            reject(id, c, .closedByPeer)
+            return
+        }
         if let fingerprint {
             let decision = trust.withLock { $0.admit(name: name, fingerprint: fingerprint) }
             switch decision {
@@ -352,15 +363,22 @@ final class MainEngine: @unchecked Sendable {
     private func modifiersChanged(_ event: CGEvent) -> Bool {
         let keyCode = UInt16(event.getIntegerValueField(.keyboardEventKeycode))
         let mods = MacModifiers(cgFlags: event.flags)
+        var wentDownHere = false
         let send = state.withLock { s -> (FramedConnection, [Message])? in
             s.macModifiers = mods
-            guard let (c, peer) = remoteLink(s) else { return nil }
+            let down = MacModifiers.forKey(keyCode).map(mods.contains) ?? false
+            guard let (c, peer) = remoteLink(s) else {
+                // Caps Lock reports a state, not a held key.
+                if keyCode != MacKey.capsLock { s.localHolds.changedHere(keyCode, down: down) }
+                return nil
+            }
+            wentDownHere = s.localHolds.changedAway(keyCode, down: down)
             let messages = s.mappers[peer]?.modifierChanged(keyCode: keyCode, after: mods) ?? []
             return (c, messages)
         }
         guard let (c, messages) = send else { return false }
         c.send(messages)
-        return true
+        return !wentDownHere
     }
 
     private func key(_ event: CGEvent, down: Bool) -> Bool {
@@ -378,15 +396,20 @@ final class MainEngine: @unchecked Sendable {
             }
             return true
         }
+        var wentDownHere = false
         let send = state.withLock { s -> (FramedConnection, [Message])? in
             s.macModifiers = mods
-            guard let (c, peer) = remoteLink(s) else { return nil }
+            guard let (c, peer) = remoteLink(s) else {
+                s.localHolds.changedHere(keyCode, down: down)
+                return nil
+            }
+            wentDownHere = s.localHolds.changedAway(keyCode, down: down)
             let messages = s.mappers[peer]?.keyEvent(keyCode: keyCode, down: down, isRepeat: isRepeat, modifiers: mods) ?? []
             return (c, messages)
         }
         guard let (c, messages) = send else { return false }
         c.send(messages)
-        return true
+        return !wentDownHere
     }
 
     private func mediaKey(_ event: CGEvent) -> Bool {
@@ -460,7 +483,7 @@ final class MainEngine: @unchecked Sendable {
         let outcome = state.withLock { s -> Outcome in
             guard let r = s.remote else {
                 // On this Mac: only a push past an edge with a doorway does anything.
-                guard s.localButtons.isEmpty, !s.locked,
+                guard s.localButtons.isEmpty, !s.locked, !s.stopped,
                       let crossing = s.navigator.crossingFromMac(location: DeskPoint(x: location.x, y: location.y), delta: delta) else { return .pass }
                 if now - s.lastSecureCheck > 0.25 { s.secureInput = SecureInput.isOn; s.lastSecureCheck = now }
                 if s.secureInput {
@@ -473,9 +496,9 @@ final class MainEngine: @unchecked Sendable {
             guard let link = s.links[r.link] else { return .swallow }
             switch s.navigator.move(onPeer: r.peer, from: r.pixel, delta: delta) {
             case .stay(let p):
-                let old = (Int16(r.pixel.x), Int16(r.pixel.y))
+                let old = (Int16(clamping: Int(r.pixel.x)), Int16(clamping: Int(r.pixel.y)))
                 s.remote?.pixel = p
-                let new = (Int16(p.x), Int16(p.y))
+                let new = (Int16(clamping: Int(p.x)), Int16(clamping: Int(p.y)))
                 return old == new ? .swallow : .send(link.connection, .mouseMove(x: new.0, y: new.1))
             case .cross(let crossing):
                 if !s.remoteButtons.isEmpty { return .swallow }
@@ -509,10 +532,10 @@ final class MainEngine: @unchecked Sendable {
     private func enter(_ crossing: Crossing, exitPoint: CGPoint?) {
         guard case .peer(let peer) = crossing.to else { return }
         let entered = state.withLock { s -> (FramedConnection, [Message])? in
-            guard let (key, link) = s.links.first(where: { $0.value.peerID == peer && $0.value.ready }) else { return nil }
+            guard !s.stopped, let (key, link) = s.links.first(where: { $0.value.peerID == peer && $0.value.ready }) else { return nil }
             var l = link
             let mask = s.mappers[peer]?.mask(for: s.macModifiers) ?? []
-            let messages = l.session.enter(x: Int16(crossing.localPoint.x), y: Int16(crossing.localPoint.y), modifiers: mask, clipboard: nil)
+            let messages = l.session.enter(x: Int16(clamping: Int(crossing.localPoint.x)), y: Int16(clamping: Int(crossing.localPoint.y)), modifiers: mask, clipboard: nil)
             s.links[key] = l
             s.remote = (peer, key, crossing.localPoint)
             s.remoteButtons = []

@@ -123,6 +123,8 @@ public struct ClientSession: Sendable {
             sequence = seq
             return [.enter(x: x, y: y, modifiers: mods)]
         case .leave:
+            // Only a real leave counts: it's what hands this Mac's clipboard over.
+            guard active else { return [] }
             active = false
             return [.leave]
         case let .mouseMove(x, y): return active ? [.mouseMove(x: x, y: y)] : []
@@ -236,6 +238,8 @@ public struct ServerSession: Sendable {
             do { message = try Message.decode(frame) } catch { return end(.protocolError("bad message"), send: .protocolError) }
             switch message {
             case .info(let info):
+                // The pointer is placed inside this size, so it has to be one.
+                guard info.width > 0, info.height > 0 else { return end(.protocolError("bad screen size"), send: .protocolError) }
                 screen = info
                 let first = phase == .awaitingInfo
                 phase = .ready

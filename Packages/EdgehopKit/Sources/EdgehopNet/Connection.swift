@@ -241,9 +241,15 @@ public final class ConnectionListener: Sendable {
     private let queue: DispatchQueue
     public let port: UInt16
 
-    public init(port: UInt16, security: Security, queue: DispatchQueue) throws {
+    /// `loopbackOnly` listens on 127.0.0.1 alone (tests); port 0 picks a free port, reported with `.ready`.
+    public init(port: UInt16, security: Security, loopbackOnly: Bool = false, queue: DispatchQueue) throws {
         let params = security.parameters()
-        listener = try NWListener(using: params, on: NWEndpoint.Port(rawValue: port)!)
+        if loopbackOnly {
+            params.requiredLocalEndpoint = .hostPort(host: .ipv4(.loopback), port: NWEndpoint.Port(rawValue: port)!)
+            listener = try NWListener(using: params)
+        } else {
+            listener = try NWListener(using: params, on: NWEndpoint.Port(rawValue: port)!)
+        }
         self.queue = queue
         self.port = port
     }

@@ -111,6 +111,7 @@ final class AppModel {
     }
 
     @ObservationIgnored private var started = false
+    private static let maximumApprovals = 8
 
     /// Starts watching the system and the chosen role. Called once at launch.
     func start() {
@@ -319,7 +320,8 @@ final class AppModel {
             peers[name.lowercased()]?.lastError = reason
         case let .approvalNeeded(name, fingerprint, address):
             let kind: Approval.Kind = settings.role == .secondary ? .server : .computer
-            if !approvals.contains(where: { $0.fingerprint == fingerprint }) {
+            // Anyone on the network can ask; past a handful, more questions only bury the real one.
+            if !approvals.contains(where: { $0.fingerprint == fingerprint }), kind == .server || approvals.count < Self.maximumApprovals {
                 approvals.append(Approval(kind: kind, name: name ?? address, address: address, fingerprint: fingerprint))
                 NSApp.requestUserAttention(.informationalRequest)
             }
